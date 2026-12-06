@@ -20,6 +20,8 @@ ariad-protocol = { git = "https://github.com/dpunosevac/ariad-runner", tag = "vX
 pnpm add 'github:dpunosevac/ariad-runner#vX.Y.Z&path:/ts'
 ```
 
+`@ariad/protocol` ships TypeScript source, so it must go through the consumer's compiler or bundler (tsc, Metro); Node will not strip types inside `node_modules`.
+
 ## Build
 
 ```sh
