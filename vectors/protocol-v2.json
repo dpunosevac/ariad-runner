@@ -1,0 +1,1876 @@
+{
+  "frames": [
+    {
+      "name": "run",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "run",
+        "job": "job_01",
+        "turn": 1,
+        "repo": "api",
+        "prompt": "Fix the flaky login test"
+      }
+    },
+    {
+      "name": "run with agent",
+      "frame": {
+        "v": 2,
+        "id": "11111111111111111111111111111111",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_02",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "run",
+        "job": "job_02",
+        "turn": 1,
+        "repo": "api",
+        "agent": "codex",
+        "prompt": "Add pagination to /users"
+      }
+    },
+    {
+      "name": "reply",
+      "frame": {
+        "v": 2,
+        "id": "22222222222222222222222222222222",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 2
+        },
+        "kind": "reply",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "reply",
+        "job": "job_01",
+        "turn": 2,
+        "text": "Yes, keep the retry."
+      }
+    },
+    {
+      "name": "cancel",
+      "frame": {
+        "v": 2,
+        "id": "33333333333333333333333333333333",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01"
+        },
+        "kind": "cancel",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "cancel",
+        "job": "job_01"
+      }
+    },
+    {
+      "name": "fetch_result latest",
+      "frame": {
+        "v": 2,
+        "id": "44444444444444444444444444444444",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "fetch_result",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "fetch_result",
+        "job": "job_01"
+      }
+    },
+    {
+      "name": "fetch_result turn",
+      "frame": {
+        "v": 2,
+        "id": "44444444444444444444444444444445",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "fetch_result",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "fetch_result",
+        "job": "job_01",
+        "turn": 2
+      }
+    },
+    {
+      "name": "sessions all",
+      "frame": {
+        "v": 2,
+        "id": "55555555555555555555555555555555",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "sessions",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "sessions"
+      }
+    },
+    {
+      "name": "sessions filtered",
+      "frame": {
+        "v": 2,
+        "id": "55555555555555555555555555555556",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "sessions",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "sessions",
+        "repo": "api",
+        "agent": "claude",
+        "limit": 20
+      }
+    },
+    {
+      "name": "adopt",
+      "frame": {
+        "v": 2,
+        "id": "66666666666666666666666666666666",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "adopt",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "adopt",
+        "job": "job_03",
+        "repo": "api",
+        "agent": "claude",
+        "session_id": "9b2c1e4a-0d6f-4b8e-a1c3-5e7f9a0b2c4d",
+        "fork": false
+      }
+    },
+    {
+      "name": "adopt fork",
+      "frame": {
+        "v": 2,
+        "id": "66666666666666666666666666666667",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "adopt",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "adopt",
+        "job": "job_04",
+        "repo": "web",
+        "agent": "codex",
+        "session_id": "thread_abc",
+        "fork": true
+      }
+    },
+    {
+      "name": "move_session",
+      "frame": {
+        "v": 2,
+        "id": "77777777777777777777777777777777",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "move_session",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "move_session",
+        "job": "job_01",
+        "target": "dev_buildbox",
+        "fork": false,
+        "exclude": []
+      }
+    },
+    {
+      "name": "move_session fork other repo",
+      "frame": {
+        "v": 2,
+        "id": "77777777777777777777777777777778",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "move_session",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "move_session",
+        "job": "job_01",
+        "target": "dev_buildbox",
+        "target_repo": "api-main",
+        "fork": true,
+        "exclude": [
+          "fixtures/big.bin",
+          "dist"
+        ]
+      }
+    },
+    {
+      "name": "status started",
+      "frame": {
+        "v": 2,
+        "id": "88888888888888888888888888888888",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": "org",
+        "kind": "status",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "status",
+        "job": "job_01",
+        "repo": "api",
+        "agent": "claude",
+        "state": "started",
+        "turn": 1
+      }
+    },
+    {
+      "name": "status needs_input",
+      "frame": {
+        "v": 2,
+        "id": "88888888888888888888888888888889",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": "org",
+        "kind": "status",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "status",
+        "job": "job_01",
+        "repo": "api",
+        "agent": "claude",
+        "state": "needs_input",
+        "turn": 1,
+        "session_id": "9b2c1e4a-0d6f-4b8e-a1c3-5e7f9a0b2c4d",
+        "summary": "Found two flaky waits.",
+        "question": "Keep the retry or remove it?",
+        "cost_usd": 0.42,
+        "duration_s": 93.5
+      }
+    },
+    {
+      "name": "status queued",
+      "frame": {
+        "v": 2,
+        "id": "88888888888888888888888888880000",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "status",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "status",
+        "job": "job_02",
+        "repo": "api",
+        "agent": "codex",
+        "state": "queued",
+        "turn": 1
+      }
+    },
+    {
+      "name": "status done",
+      "frame": {
+        "v": 2,
+        "id": "88888888888888888888888888880001",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "status",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "status",
+        "job": "job_02",
+        "repo": "api",
+        "agent": "codex",
+        "state": "done",
+        "turn": 1
+      }
+    },
+    {
+      "name": "status cancelled",
+      "frame": {
+        "v": 2,
+        "id": "88888888888888888888888888880002",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "status",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "status",
+        "job": "job_02",
+        "repo": "api",
+        "agent": "codex",
+        "state": "cancelled",
+        "turn": 1
+      }
+    },
+    {
+      "name": "status busy_rejected",
+      "frame": {
+        "v": 2,
+        "id": "88888888888888888888888888880003",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "status",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "status",
+        "job": "job_02",
+        "repo": "api",
+        "agent": "codex",
+        "state": "busy_rejected",
+        "turn": 1
+      }
+    },
+    {
+      "name": "status failed",
+      "frame": {
+        "v": 2,
+        "id": "8888888888888888888888888888ffff",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "status",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "status",
+        "job": "job_02",
+        "repo": "api",
+        "agent": "codex",
+        "state": "failed",
+        "turn": 1,
+        "error": "agent exited with code 2"
+      }
+    },
+    {
+      "name": "result",
+      "frame": {
+        "v": 2,
+        "id": "99999999999999999999999999999999",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "result",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "result",
+        "job": "job_01",
+        "turn": 2,
+        "input": "Yes, keep the retry.",
+        "result": "Done. Tests pass.\n\nSTATUS: done",
+        "log_tail": ""
+      }
+    },
+    {
+      "name": "session_list",
+      "frame": {
+        "v": 2,
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "session_list",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "session_list",
+        "sessions": [
+          {
+            "session_id": "9b2c1e4a-0d6f-4b8e-a1c3-5e7f9a0b2c4d",
+            "agent": "claude",
+            "repo": "api",
+            "updated": 1796499000,
+            "title": "Fix the flaky login test",
+            "last": "Done. Tests pass.",
+            "origin": "headless",
+            "job": "job_01"
+          },
+          {
+            "session_id": "thread_abc",
+            "agent": "codex",
+            "repo": "web",
+            "updated": 1796400000,
+            "title": "Refactor the router",
+            "last": "Which router file?",
+            "origin": "terminal",
+            "dir": "packages/router"
+          }
+        ]
+      }
+    },
+    {
+      "name": "session_list empty",
+      "frame": {
+        "v": 2,
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "session_list",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "session_list",
+        "sessions": []
+      }
+    },
+    {
+      "name": "hello",
+      "frame": {
+        "v": 2,
+        "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": "org",
+        "kind": "hello",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "hello",
+        "version": "0.1.0",
+        "repos": [
+          {
+            "id": "api",
+            "agents": [
+              "claude",
+              "codex"
+            ]
+          },
+          {
+            "id": "web",
+            "agents": [
+              "claude"
+            ]
+          }
+        ],
+        "busy_jobs": [
+          "job_01"
+        ],
+        "battery": {
+          "pct": 64,
+          "charging": false
+        },
+        "sleep_disabled": true
+      }
+    },
+    {
+      "name": "hello minimal",
+      "frame": {
+        "v": 2,
+        "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_buildbox",
+        "to": "org",
+        "kind": "hello",
+        "key_version": 1,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "hello",
+        "version": "0.1.0",
+        "repos": [],
+        "busy_jobs": []
+      }
+    },
+    {
+      "name": "session_bundle git, files and links",
+      "frame": {
+        "v": 2,
+        "id": "cccccccccccccccccccccccccccccccc",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": {
+          "runner": "dev_buildbox"
+        },
+        "kind": "session_bundle",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "session_bundle",
+        "job": "job_01",
+        "agent": "claude",
+        "session_id": "9b2c1e4a-0d6f-4b8e-a1c3-5e7f9a0b2c4d",
+        "source_cwd": "/Users/me/code/api",
+        "target_repo": "api",
+        "fork": false,
+        "transcript": {
+          "type": "stored",
+          "key": "org_7f3a/bundles/cccc/transcript",
+          "size": 482113,
+          "sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b"
+        },
+        "workspace": [
+          {
+            "type": "git",
+            "remote": "git@github.com:acme/api.git",
+            "base_commit": "4f9c2d1e8b7a6c5d4e3f2a1b0c9d8e7f6a5b4c3d",
+            "wip": {
+              "type": "branch",
+              "name": "ariad/job_01"
+            }
+          },
+          {
+            "type": "files",
+            "files": [
+              {
+                "path": "notes/plan.md",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "size": 0
+              }
+            ],
+            "snapshot": {
+              "type": "inline",
+              "data": "AAECAw=="
+            }
+          },
+          {
+            "type": "external",
+            "links": [
+              "https://docs.google.com/document/d/abc"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "session_bundle patch and clean repo",
+      "frame": {
+        "v": 2,
+        "id": "cccccccccccccccccccccccccccccccd",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_buildbox",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "session_bundle",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "session_bundle",
+        "job": "job_05",
+        "agent": "codex",
+        "session_id": "thread_abc",
+        "source_cwd": "/home/me/web",
+        "target_repo": "web",
+        "fork": true,
+        "transcript": {
+          "type": "inline",
+          "data": "BAUGBw=="
+        },
+        "workspace": [
+          {
+            "type": "git",
+            "remote": "https://github.com/acme/web.git",
+            "base_commit": "0123456789abcdef0123456789abcdef01234567",
+            "wip": {
+              "type": "patch",
+              "patch": {
+                "type": "inline",
+                "data": "CAkK"
+              }
+            }
+          },
+          {
+            "type": "git",
+            "remote": "https://github.com/acme/lib.git",
+            "base_commit": "fedcba9876543210fedcba9876543210fedcba98"
+          }
+        ]
+      }
+    },
+    {
+      "name": "session_bundle text only",
+      "frame": {
+        "v": 2,
+        "id": "ccccccccccccccccccccccccccccccce",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_buildbox",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "session_bundle",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "session_bundle",
+        "job": "job_06",
+        "agent": "claude",
+        "session_id": "s-text",
+        "source_cwd": "/tmp/x",
+        "target_repo": "notes",
+        "fork": false,
+        "transcript": {
+          "type": "inline",
+          "data": ""
+        },
+        "workspace": []
+      }
+    },
+    {
+      "name": "presence",
+      "frame": {
+        "v": 2,
+        "id": "dddddddddddddddddddddddddddddddd",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "presence",
+        "body": {
+          "devices": [
+            {
+              "device": "dev_laptop1",
+              "online": true
+            },
+            {
+              "device": "dev_buildbox",
+              "online": false,
+              "last_seen": 1796490000
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "presence to org",
+      "frame": {
+        "v": 2,
+        "id": "ddddddddddddddddddddddddddddddde",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": "org",
+        "kind": "presence",
+        "body": {
+          "devices": []
+        }
+      }
+    },
+    {
+      "name": "ack stored",
+      "frame": {
+        "v": 2,
+        "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "ack",
+        "body": {
+          "ref_id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "stage": "stored"
+        }
+      }
+    },
+    {
+      "name": "ack received from runner",
+      "frame": {
+        "v": 2,
+        "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeef",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": "service",
+        "kind": "ack",
+        "body": {
+          "ref_id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "stage": "received"
+        }
+      }
+    },
+    {
+      "name": "error invalid_frame",
+      "frame": {
+        "v": 2,
+        "id": "ffffffffffffffffffffffffffff0000",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "error",
+        "body": {
+          "ref_id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "code": "invalid_frame",
+          "message": "run must be sent to a runner"
+        }
+      }
+    },
+    {
+      "name": "error unsupported_version",
+      "frame": {
+        "v": 2,
+        "id": "ffffffffffffffffffffffffffff0001",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "error",
+        "body": {
+          "code": "unsupported_version"
+        }
+      }
+    },
+    {
+      "name": "error unauthorized",
+      "frame": {
+        "v": 2,
+        "id": "ffffffffffffffffffffffffffff0002",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "error",
+        "body": {
+          "code": "unauthorized"
+        }
+      }
+    },
+    {
+      "name": "error forbidden",
+      "frame": {
+        "v": 2,
+        "id": "ffffffffffffffffffffffffffff0003",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "error",
+        "body": {
+          "code": "forbidden"
+        }
+      }
+    },
+    {
+      "name": "error unknown_device",
+      "frame": {
+        "v": 2,
+        "id": "ffffffffffffffffffffffffffff0004",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "error",
+        "body": {
+          "code": "unknown_device"
+        }
+      }
+    },
+    {
+      "name": "error limit_reached",
+      "frame": {
+        "v": 2,
+        "id": "ffffffffffffffffffffffffffff0005",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "error",
+        "body": {
+          "code": "limit_reached"
+        }
+      }
+    },
+    {
+      "name": "error too_large",
+      "frame": {
+        "v": 2,
+        "id": "ffffffffffffffffffffffffffff0006",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "error",
+        "body": {
+          "code": "too_large"
+        }
+      }
+    },
+    {
+      "name": "error internal",
+      "frame": {
+        "v": 2,
+        "id": "ffffffffffffffffffffffffffff0007",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "error",
+        "body": {
+          "code": "internal"
+        }
+      }
+    },
+    {
+      "name": "sync first",
+      "frame": {
+        "v": 2,
+        "id": "12121212121212121212121212121212",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": "service",
+        "kind": "sync",
+        "body": {}
+      }
+    },
+    {
+      "name": "sync cursor",
+      "frame": {
+        "v": 2,
+        "id": "12121212121212121212121212121213",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": "service",
+        "kind": "sync",
+        "body": {
+          "cursor": "c_000193",
+          "limit": 100
+        }
+      }
+    },
+    {
+      "name": "sync_result",
+      "frame": {
+        "v": 2,
+        "id": "13131313131313131313131313131313",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "sync_result",
+        "body": {
+          "frames": [
+            {
+              "v": 2,
+              "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+              "ts": 1796500000,
+              "org": "org_7f3a",
+              "from_device": "dev_phone1",
+              "to": {
+                "runner": "dev_laptop1"
+              },
+              "job": {
+                "job": "job_01",
+                "turn": 1
+              },
+              "kind": "run",
+              "key_version": 3,
+              "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+            },
+            {
+              "v": 2,
+              "id": "88888888888888888888888888888888",
+              "ts": 1796500000,
+              "org": "org_7f3a",
+              "from_device": "dev_laptop1",
+              "to": "org",
+              "kind": "status",
+              "key_version": 3,
+              "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+            }
+          ],
+          "cursor": "c_000195",
+          "more": false
+        }
+      }
+    },
+    {
+      "name": "sync_result empty",
+      "frame": {
+        "v": 2,
+        "id": "13131313131313131313131313131314",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "sync_result",
+        "body": {
+          "frames": [],
+          "cursor": "c_000195",
+          "more": true
+        }
+      }
+    },
+    {
+      "name": "upload",
+      "frame": {
+        "v": 2,
+        "id": "14141414141414141414141414141414",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": "service",
+        "kind": "upload",
+        "body": {
+          "turns": [
+            {
+              "job": "job_01",
+              "turn": 1,
+              "repo": "api",
+              "agent": "claude",
+              "state": "needs_input",
+              "started_at": 1796500001,
+              "finished_at": 1796500095,
+              "duration_s": 93.5,
+              "cost_usd": 0.42,
+              "content": {
+                "key_version": 3,
+                "envelope": "AQIDBAUGBwgJCgsMDQ4PEA=="
+              }
+            },
+            {
+              "job": "job_02",
+              "turn": 1,
+              "repo": "api",
+              "agent": "codex",
+              "state": "queued",
+              "content": {
+                "key_version": 3,
+                "envelope": "AQIDBAUGBwgJCgsMDQ4PEA=="
+              }
+            }
+          ],
+          "sessions": [
+            {
+              "session_id": "9b2c1e4a-0d6f-4b8e-a1c3-5e7f9a0b2c4d",
+              "agent": "claude",
+              "repo": "api",
+              "job": "job_01",
+              "size": 482113,
+              "transcript": {
+                "type": "stored",
+                "key": "org_7f3a/sessions/9b2c",
+                "size": 482141,
+                "sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b"
+              }
+            },
+            {
+              "session_id": "thread_abc",
+              "agent": "codex",
+              "repo": "web",
+              "size": 12,
+              "transcript": {
+                "type": "inline",
+                "data": "AAAA"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "upload empty",
+      "frame": {
+        "v": 2,
+        "id": "14141414141414141414141414141415",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": "service",
+        "kind": "upload",
+        "body": {
+          "turns": [],
+          "sessions": []
+        }
+      }
+    }
+  ],
+  "invalid_frames": [
+    {
+      "name": "version 1",
+      "frame": {
+        "v": 1,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "unknown kind",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "ping",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "sealed kind without key_version",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "sealed kind with object body",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": {
+          "prompt": "x"
+        }
+      }
+    },
+    {
+      "name": "clear kind with key_version",
+      "frame": {
+        "v": 2,
+        "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "ack",
+        "body": {
+          "ref_id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "stage": "stored"
+        },
+        "key_version": 1
+      }
+    },
+    {
+      "name": "clear kind with string body",
+      "frame": {
+        "v": 2,
+        "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "ack",
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "ack body missing stage",
+      "frame": {
+        "v": 2,
+        "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "ack",
+        "body": {
+          "ref_id": "x"
+        }
+      }
+    },
+    {
+      "name": "ack unknown stage",
+      "frame": {
+        "v": 2,
+        "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "ack",
+        "body": {
+          "ref_id": "x",
+          "stage": "delivered"
+        }
+      }
+    },
+    {
+      "name": "error unknown code",
+      "frame": {
+        "v": 2,
+        "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "error",
+        "body": {
+          "code": "teapot"
+        }
+      }
+    },
+    {
+      "name": "run without from_device",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "presence with from_device",
+      "frame": {
+        "v": 2,
+        "id": "dddddddddddddddddddddddddddddddd",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "presence",
+        "body": {
+          "devices": [
+            {
+              "device": "dev_laptop1",
+              "online": true
+            },
+            {
+              "device": "dev_buildbox",
+              "online": false,
+              "last_seen": 1796490000
+            }
+          ]
+        },
+        "from_device": "dev_phone1"
+      }
+    },
+    {
+      "name": "run to org",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": "org",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "run to service",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": "service",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "status to runner",
+      "frame": {
+        "v": 2,
+        "id": "88888888888888888888888888888888",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "status",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "sync to device",
+      "frame": {
+        "v": 2,
+        "id": "12121212121212121212121212121212",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "sync",
+        "body": {}
+      }
+    },
+    {
+      "name": "sync without from_device",
+      "frame": {
+        "v": 2,
+        "id": "12121212121212121212121212121212",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": "service",
+        "kind": "sync",
+        "body": {}
+      }
+    },
+    {
+      "name": "upload to runner",
+      "frame": {
+        "v": 2,
+        "id": "14141414141414141414141414141415",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "upload",
+        "body": {
+          "turns": [],
+          "sessions": []
+        }
+      }
+    },
+    {
+      "name": "run without job",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "run job without turn",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01"
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "cancel job with turn",
+      "frame": {
+        "v": 2,
+        "id": "33333333333333333333333333333333",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 2
+        },
+        "kind": "cancel",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "status with job",
+      "frame": {
+        "v": 2,
+        "id": "88888888888888888888888888888888",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": "org",
+        "kind": "status",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA==",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        }
+      }
+    },
+    {
+      "name": "address unknown",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "phone": "dev_phone1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "turn negative",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": -1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "turn over u32",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 4294967296
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "ts not integer",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000.5,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "key_version over u32",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 4294967296,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "missing org",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      }
+    },
+    {
+      "name": "sync_result with bad inner frame",
+      "frame": {
+        "v": 2,
+        "id": "13131313131313131313131313131313",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "kind": "sync_result",
+        "body": {
+          "frames": [
+            {
+              "v": 2,
+              "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+              "ts": 1796500000,
+              "org": "org_7f3a",
+              "from_device": "dev_phone1",
+              "to": {
+                "runner": "dev_laptop1"
+              },
+              "job": {
+                "job": "job_01",
+                "turn": 1
+              },
+              "kind": "run",
+              "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+            }
+          ],
+          "cursor": "c",
+          "more": false
+        }
+      }
+    }
+  ],
+  "invalid_messages": [
+    {
+      "name": "unknown kind",
+      "message": {
+        "kind": "ping"
+      }
+    },
+    {
+      "name": "run missing prompt",
+      "message": {
+        "kind": "run",
+        "job": "j",
+        "turn": 1,
+        "repo": "api"
+      }
+    },
+    {
+      "name": "adopt missing fork",
+      "message": {
+        "kind": "adopt",
+        "job": "j",
+        "repo": "api",
+        "agent": "claude",
+        "session_id": "s"
+      }
+    },
+    {
+      "name": "move_session missing exclude",
+      "message": {
+        "kind": "move_session",
+        "job": "j",
+        "target": "dev_buildbox",
+        "fork": false
+      }
+    },
+    {
+      "name": "status unknown state",
+      "message": {
+        "kind": "status",
+        "job": "j",
+        "repo": "api",
+        "agent": "claude",
+        "state": "running",
+        "turn": 1
+      }
+    },
+    {
+      "name": "hello battery pct over u8",
+      "message": {
+        "kind": "hello",
+        "version": "1",
+        "repos": [],
+        "busy_jobs": [],
+        "battery": {
+          "pct": 256,
+          "charging": true
+        }
+      }
+    },
+    {
+      "name": "session_list unknown origin",
+      "message": {
+        "kind": "session_list",
+        "sessions": [
+          {
+            "session_id": "s",
+            "agent": "a",
+            "repo": "r",
+            "updated": 1,
+            "title": "t",
+            "last": "l",
+            "origin": "web"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bundle unknown workspace",
+      "message": {
+        "kind": "session_bundle",
+        "job": "j",
+        "agent": "a",
+        "session_id": "s",
+        "source_cwd": "/",
+        "target_repo": "r",
+        "fork": false,
+        "transcript": {
+          "type": "inline",
+          "data": ""
+        },
+        "workspace": [
+          {
+            "type": "svn"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bundle unknown blob",
+      "message": {
+        "kind": "session_bundle",
+        "job": "j",
+        "agent": "a",
+        "session_id": "s",
+        "source_cwd": "/",
+        "target_repo": "r",
+        "fork": false,
+        "transcript": {
+          "type": "url",
+          "url": "x"
+        },
+        "workspace": []
+      }
+    }
+  ],
+  "mismatched_messages": [
+    {
+      "name": "kind differs",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "reply",
+        "job": "job_01",
+        "turn": 1,
+        "text": "x"
+      }
+    },
+    {
+      "name": "job differs",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "run",
+        "job": "job_99",
+        "turn": 1,
+        "repo": "api",
+        "prompt": "Fix the flaky login test"
+      }
+    },
+    {
+      "name": "turn differs",
+      "frame": {
+        "v": 2,
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_phone1",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "kind": "run",
+        "key_version": 3,
+        "body": "AQIDBAUGBwgJCgsMDQ4PEA=="
+      },
+      "message": {
+        "kind": "run",
+        "job": "job_01",
+        "turn": 2,
+        "repo": "api",
+        "prompt": "Fix the flaky login test"
+      }
+    },
+    {
+      "name": "clear frame",
+      "frame": {
+        "v": 2,
+        "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "ack",
+        "body": {
+          "ref_id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+          "stage": "stored"
+        }
+      },
+      "message": {
+        "kind": "cancel",
+        "job": "job_01"
+      }
+    }
+  ]
+}
