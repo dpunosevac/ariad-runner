@@ -145,6 +145,10 @@ export type JobRef = z.infer<typeof JobRef>;
 
 // ---------------------------------------------------------------- sealed messages
 
+/** The coding agent a job runs with. Mirrors `AgentId` in the crate. */
+export const AgentId = z.enum(["claude", "codex"]);
+export type AgentId = z.infer<typeof AgentId>;
+
 export const State = z.enum([
   "queued",
   "started",
@@ -174,7 +178,7 @@ export const Run = z.object({
   turn: U32,
   repo: z.string(),
   /** Absent means the repo's default agent. */
-  agent: z.string().optional(),
+  agent: AgentId.optional(),
   prompt: z.string(),
 });
 export type Run = z.infer<typeof Run>;
@@ -204,7 +208,7 @@ export type FetchResult = z.infer<typeof FetchResult>;
 export const SessionsQuery = z.object({
   kind: z.literal("sessions"),
   repo: z.string().optional(),
-  agent: z.string().optional(),
+  agent: AgentId.optional(),
   limit: U32.optional(),
 });
 export type SessionsQuery = z.infer<typeof SessionsQuery>;
@@ -213,7 +217,7 @@ export const Adopt = z.object({
   kind: z.literal("adopt"),
   job: z.string(),
   repo: z.string(),
-  agent: z.string(),
+  agent: AgentId,
   session_id: z.string(),
   fork: z.boolean(),
 });
@@ -236,7 +240,7 @@ export const Status = z.object({
   kind: z.literal("status"),
   job: z.string(),
   repo: z.string(),
-  agent: z.string(),
+  agent: AgentId,
   state: State,
   turn: U32,
   session_id: z.string().optional(),
@@ -260,7 +264,7 @@ export type TurnResult = z.infer<typeof TurnResult>;
 
 export const SessionInfo = z.object({
   session_id: z.string(),
-  agent: z.string(),
+  agent: AgentId,
   repo: z.string(),
   updated: Timestamp,
   title: z.string(),
@@ -280,7 +284,7 @@ export type SessionList = z.infer<typeof SessionList>;
 export const Hello = z.object({
   kind: z.literal("hello"),
   version: z.string(),
-  repos: z.array(z.object({ id: z.string(), agents: z.array(z.string()) })),
+  repos: z.array(z.object({ id: z.string(), agents: z.array(AgentId) })),
   busy_jobs: z.array(z.string()),
   battery: z.object({ pct: U8, charging: z.boolean() }).optional(),
   sleep_disabled: z.boolean().optional(),
@@ -312,7 +316,7 @@ export type Workspace = z.infer<typeof Workspace>;
 export const SessionBundle = z.object({
   kind: z.literal("session_bundle"),
   job: z.string(),
-  agent: z.string(),
+  agent: AgentId,
   session_id: z.string(),
   source_cwd: z.string(),
   target_repo: z.string(),
@@ -409,7 +413,7 @@ export const Upload = z.object({
       job: z.string(),
       turn: U32,
       repo: z.string(),
-      agent: z.string(),
+      agent: AgentId,
       state: State,
       started_at: Timestamp.optional(),
       finished_at: Timestamp.optional(),
@@ -421,7 +425,7 @@ export const Upload = z.object({
   sessions: z.array(
     z.object({
       session_id: z.string(),
-      agent: z.string(),
+      agent: AgentId,
       repo: z.string(),
       job: z.string().optional(),
       size: U64,

@@ -1721,7 +1721,7 @@
         "sessions": [
           {
             "session_id": "s",
-            "agent": "a",
+            "agent": "claude",
             "repo": "r",
             "updated": 1,
             "title": "t",
@@ -1736,7 +1736,7 @@
       "message": {
         "kind": "session_bundle",
         "job": "j",
-        "agent": "a",
+        "agent": "claude",
         "session_id": "s",
         "source_cwd": "/",
         "target_repo": "r",
@@ -1757,7 +1757,7 @@
       "message": {
         "kind": "session_bundle",
         "job": "j",
-        "agent": "a",
+        "agent": "claude",
         "session_id": "s",
         "source_cwd": "/",
         "target_repo": "r",
@@ -1767,6 +1767,34 @@
           "url": "x"
         },
         "workspace": []
+      }
+    },
+    {
+      "name": "run unknown agent",
+      "message": {
+        "kind": "run",
+        "job": "j",
+        "turn": 1,
+        "repo": "api",
+        "agent": "gemini",
+        "prompt": "p"
+      }
+    },
+    {
+      "name": "hello unknown agent",
+      "message": {
+        "kind": "hello",
+        "version": "1",
+        "repos": [
+          {
+            "id": "api",
+            "agents": [
+              "claude",
+              "Claude"
+            ]
+          }
+        ],
+        "busy_jobs": []
       }
     }
   ],

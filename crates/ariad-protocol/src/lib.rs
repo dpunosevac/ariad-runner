@@ -12,9 +12,12 @@
 //! repo root pin the wire format for this crate and the TypeScript mirror in
 //! `ts/`.
 
+mod agent;
 mod control;
 mod frame;
 mod message;
+
+pub use agent::{AgentId, UnknownAgent};
 
 pub use control::{
     Ack, AckStage, ErrorBody, ErrorCode, Presence, PresenceEntry, SealedBlob, SyncRequest,
@@ -40,8 +43,6 @@ pub type MessageId = String;
 pub type JobId = String;
 /// Repo id from the runner's config: a plain label, not a path.
 pub type RepoId = String;
-/// Agent id from the runner's config, such as `claude` or `codex`.
-pub type AgentId = String;
 /// Opaque sync position issued by the job & session service.
 pub type Cursor = String;
 /// Unix time in seconds.
