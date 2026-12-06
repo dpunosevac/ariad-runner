@@ -12,6 +12,11 @@ path = "src/main.rs"
 [dependencies]
 ariad-crypto = { path = "../ariad-crypto" }
 ariad-protocol = { path = "../ariad-protocol" }
+serde = { version = "1.0.229", features = ["derive"] }
+thiserror = "2.0.21"
+
+[dev-dependencies]
+toml = "1.2.2"
 
 [lints]
 workspace = true
