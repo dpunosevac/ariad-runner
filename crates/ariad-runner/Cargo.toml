@@ -13,6 +13,7 @@ path = "src/main.rs"
 ariad-crypto = { path = "../ariad-crypto" }
 ariad-protocol = { path = "../ariad-protocol" }
 serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
 thiserror = "2.0.21"
 
 [dev-dependencies]
