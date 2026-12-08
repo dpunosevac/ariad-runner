@@ -14,6 +14,8 @@ use std::time::SystemTime;
 
 use ariad_protocol::AgentId;
 
+use crate::secrets::Secret;
+
 /// One coding agent behind the runner.
 ///
 /// Implementations hold their own settings (binary path, defaults) and must
@@ -45,6 +47,15 @@ pub trait AgentAdapter: Send + Sync {
     fn list_sessions(&self, repo: &Path, limit: usize) -> Vec<SessionInfo> {
         let _ = (repo, limit);
         Vec::new()
+    }
+
+    /// The session `id` if its working directory is `repo` or inside it.
+    /// A session resumes in [`SessionInfo::cwd`], which may be a folder
+    /// inside `repo`. Only called when [`Capabilities::sessions`] is true.
+    fn find_session(&self, repo: &Path, id: &str) -> Option<SessionInfo> {
+        self.list_sessions(repo, usize::MAX)
+            .into_iter()
+            .find(|s| s.id == id)
     }
 
     /// Packs a session from the agent's local store so another runner can
@@ -101,6 +112,9 @@ pub struct JobSpec {
     /// Text the adapter passes through the agent's system-prompt or
     /// instructions mechanism, when set.
     pub instructions: Option<String>,
+    /// The agent's stored credential, read for this turn; `None` leaves the
+    /// agent to its own login.
+    pub secret: Option<Secret>,
 }
 
 /// A process to spawn, as plain data so it can be inspected and tested.
@@ -143,13 +157,26 @@ impl TurnState {
     }
 }
 
-/// Cost and token counts for one turn; each is `None` when the agent does not
-/// report it.
+/// Cost and token counts reported at the end of a turn; each is `None` when
+/// the agent does not report it. [`Usage::scope`] says what they cover.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Usage {
     pub cost_usd: Option<f64>,
     pub input_tokens: Option<u64>,
     pub output_tokens: Option<u64>,
+    pub scope: UsageScope,
+}
+
+/// What the figures in a [`Usage`] cover.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum UsageScope {
+    /// This turn only.
+    #[default]
+    Turn,
+    /// The session's running total, including turns from earlier runs and,
+    /// for a fork, the turns it copied. This turn's share is the difference
+    /// from the total last reported for the session it continued.
+    Session,
 }
 
 /// The result of one turn.

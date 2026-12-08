@@ -11,6 +11,7 @@ use crate::adapter::{
     SessionInfo, TurnOutcome,
 };
 use crate::config::{AgentRefused, RepoConfig};
+use crate::secrets::{SecretError, SecretStore};
 
 /// A run or reply as the runner receives it.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -54,17 +55,24 @@ pub enum TurnError {
     NoAdapter(AgentId),
     #[error(transparent)]
     Adapter(#[from] AdapterError),
+    #[error("reading the {agent} secret: {source}")]
+    Secret { agent: AgentId, source: SecretError },
 }
 
 /// Picks the agent from `repo`, checks it can do what `req` asks, and builds
-/// the command.
+/// the command with the agent's secret from `secrets`, read now so a changed
+/// secret applies to the next turn.
 pub fn prepare<'a>(
     adapters: &'a Adapters,
     repo: &RepoConfig,
+    secrets: &dyn SecretStore,
     req: TurnRequest,
 ) -> Result<PreparedTurn<'a>, TurnError> {
     let agent = repo.resolve_agent(req.agent)?;
     let adapter = adapters.get(agent).ok_or(TurnError::NoAdapter(agent))?;
+    let secret = secrets
+        .get(agent)
+        .map_err(|source| TurnError::Secret { agent, source })?;
     let job = JobSpec {
         job_id: req.job_id,
         agent,
@@ -72,6 +80,7 @@ pub fn prepare<'a>(
         prompt: req.prompt,
         args: repo.args_for(agent).to_vec(),
         instructions: req.instructions,
+        secret,
     };
     let invocation = match &req.resume {
         None => adapter.start(&job)?,
@@ -114,6 +123,21 @@ pub fn list_sessions(
     all
 }
 
+/// The session `id` of `agent`, if it was started in `dir` or a folder inside
+/// it. Resume it with [`TurnRequest::cwd`] set to the returned session's cwd.
+pub fn find_session(
+    adapters: &Adapters,
+    repo: &RepoConfig,
+    agent: AgentId,
+    dir: &Path,
+    id: &str,
+) -> Result<Option<SessionInfo>, TurnError> {
+    let agent = repo.resolve_agent(Some(agent))?;
+    let adapter = adapters.get(agent).ok_or(TurnError::NoAdapter(agent))?;
+    require(adapter, Operation::ListSessions)?;
+    Ok(adapter.find_session(dir, id))
+}
+
 /// Imports a bundle with the adapter of the agent that exported it.
 pub fn import_session(
     adapters: &Adapters,
@@ -151,6 +175,7 @@ mod tests {
 
     use super::*;
     use crate::adapter::{BundleFile, Capabilities, SessionOrigin, TurnState, Usage};
+    use crate::secrets::{MemorySecrets, NoSecrets, Secret};
 
     /// Echoes its inputs into the invocation so tests can see which adapter
     /// ran and with what.
@@ -280,12 +305,18 @@ mod tests {
         let adapters = adapters(ALL);
         let repo = repo(&[AgentId::Claude, AgentId::Codex]);
 
-        let t = prepare(&adapters, &repo, request(None, None)).unwrap();
+        let t = prepare(&adapters, &repo, &NoSecrets, request(None, None)).unwrap();
         assert_eq!(t.job.agent, AgentId::Claude);
         assert_eq!(argv(&t.invocation), ["claude", "start", "hi"]);
         assert_eq!(t.invocation.cwd, Path::new("/repo/sub"));
 
-        let t = prepare(&adapters, &repo, request(Some(AgentId::Codex), None)).unwrap();
+        let t = prepare(
+            &adapters,
+            &repo,
+            &NoSecrets,
+            request(Some(AgentId::Codex), None),
+        )
+        .unwrap();
         assert_eq!(t.adapter.id(), AgentId::Codex);
         assert_eq!(argv(&t.invocation), ["codex", "start", "hi", "--extra"]);
 
@@ -306,9 +337,9 @@ mod tests {
             })
         };
 
-        let t = prepare(&adapters, &repo, request(None, resume(false))).unwrap();
+        let t = prepare(&adapters, &repo, &NoSecrets, request(None, resume(false))).unwrap();
         assert_eq!(argv(&t.invocation), ["claude", "resume", "s1", "hi"]);
-        let t = prepare(&adapters, &repo, request(None, resume(true))).unwrap();
+        let t = prepare(&adapters, &repo, &NoSecrets, request(None, resume(true))).unwrap();
         assert_eq!(argv(&t.invocation), ["claude", "fork", "s1", "hi"]);
     }
 
@@ -316,9 +347,14 @@ mod tests {
     fn unlisted_agent_is_refused() {
         let adapters = adapters(ALL);
         let repo = repo(&[AgentId::Claude]);
-        let err = prepare(&adapters, &repo, request(Some(AgentId::Codex), None))
-            .err()
-            .unwrap();
+        let err = prepare(
+            &adapters,
+            &repo,
+            &NoSecrets,
+            request(Some(AgentId::Codex), None),
+        )
+        .err()
+        .unwrap();
         assert!(matches!(err, TurnError::Refused(r) if r.agent == AgentId::Codex));
     }
 
@@ -330,7 +366,7 @@ mod tests {
             caps: ALL,
         }));
         let repo = repo(&[AgentId::Codex, AgentId::Claude]);
-        let err = prepare(&adapters, &repo, request(None, None))
+        let err = prepare(&adapters, &repo, &NoSecrets, request(None, None))
             .err()
             .unwrap();
         assert!(matches!(err, TurnError::NoAdapter(AgentId::Codex)));
@@ -346,7 +382,7 @@ mod tests {
             session_id: "s1".into(),
             fork: true,
         });
-        let err = prepare(&adapters, &repo, request(None, fork))
+        let err = prepare(&adapters, &repo, &NoSecrets, request(None, fork))
             .err()
             .unwrap();
         assert_eq!(err.to_string(), "codex does not support fork");
@@ -356,7 +392,7 @@ mod tests {
             session_id: "s1".into(),
             fork: false,
         });
-        let err = prepare(&adapters, &repo, request(None, resume))
+        let err = prepare(&adapters, &repo, &NoSecrets, request(None, resume))
             .err()
             .unwrap();
         assert_eq!(err.to_string(), "codex does not support resume");
@@ -365,10 +401,70 @@ mod tests {
     #[test]
     fn failed_exit_becomes_failed_outcome() {
         let adapters = adapters(ALL);
-        let t = prepare(&adapters, &repo(&[AgentId::Claude]), request(None, None)).unwrap();
+        let t = prepare(
+            &adapters,
+            &repo(&[AgentId::Claude]),
+            &NoSecrets,
+            request(None, None),
+        )
+        .unwrap();
         let out = t.finish(b"", ExitStatus::from_raw(1 << 8));
         assert_eq!(out.state, TurnState::Failed);
         assert!(out.error.is_some());
+    }
+
+    #[test]
+    fn the_agents_own_secret_reaches_the_job() {
+        let adapters = adapters(ALL);
+        let repo = repo(&[AgentId::Claude, AgentId::Codex]);
+        let secrets = MemorySecrets::default();
+        secrets
+            .set(AgentId::Codex, &Secret::new("codex-tok").unwrap())
+            .unwrap();
+
+        let t = prepare(&adapters, &repo, &secrets, request(None, None)).unwrap();
+        assert_eq!(t.job.secret, None);
+        let t = prepare(
+            &adapters,
+            &repo,
+            &secrets,
+            request(Some(AgentId::Codex), None),
+        )
+        .unwrap();
+        assert_eq!(t.job.secret, Some(Secret::new("codex-tok").unwrap()));
+    }
+
+    #[test]
+    fn find_session_checks_the_repo_and_capability() {
+        let repo = repo(&[AgentId::Claude, AgentId::Codex]);
+        let dir = Path::new("/repo");
+        let found = find_session(&adapters(ALL), &repo, AgentId::Codex, dir, "codex-1").unwrap();
+        assert_eq!(found.map(|s| s.id).as_deref(), Some("codex-1"));
+        assert!(
+            find_session(&adapters(ALL), &repo, AgentId::Codex, dir, "nope")
+                .unwrap()
+                .is_none()
+        );
+
+        let no_sessions = Capabilities {
+            sessions: false,
+            ..ALL
+        };
+        let err = find_session(
+            &adapters(no_sessions),
+            &repo,
+            AgentId::Codex,
+            dir,
+            "codex-1",
+        )
+        .unwrap_err();
+        assert_eq!(err.to_string(), "codex does not support list sessions");
+
+        let claude_only = self::repo(&[AgentId::Claude]);
+        assert!(matches!(
+            find_session(&adapters(ALL), &claude_only, AgentId::Codex, dir, "codex-1"),
+            Err(TurnError::Refused(_))
+        ));
     }
 
     #[test]
