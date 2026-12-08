@@ -143,13 +143,26 @@ impl TurnState {
     }
 }
 
-/// Cost and token counts for one turn; each is `None` when the agent does not
-/// report it.
+/// Cost and token counts reported at the end of a turn; each is `None` when
+/// the agent does not report it. [`Usage::scope`] says what they cover.
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Usage {
     pub cost_usd: Option<f64>,
     pub input_tokens: Option<u64>,
     pub output_tokens: Option<u64>,
+    pub scope: UsageScope,
+}
+
+/// What the figures in a [`Usage`] cover.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum UsageScope {
+    /// This turn only.
+    #[default]
+    Turn,
+    /// The session's running total, including turns from earlier runs and,
+    /// for a fork, the turns it copied. This turn's share is the difference
+    /// from the total last reported for the session it continued.
+    Session,
 }
 
 /// The result of one turn.
