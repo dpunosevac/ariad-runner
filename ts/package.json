@@ -1,7 +1,7 @@
 {
   "name": "@ariad/protocol",
   "version": "0.1.0",
-  "description": "TypeScript mirror of the ariad-protocol crate: protocol v2 frame and message types with runtime validation",
+  "description": "TypeScript mirror of the ariad-protocol and ariad-crypto crates: protocol v2 frame and message types with runtime validation, and envelope encryption",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -14,7 +14,8 @@
     "node": ">=22.18"
   },
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./crypto": "./src/crypto.ts"
   },
   "files": [
     "src"
@@ -24,6 +25,8 @@
     "test": "node --test \"test/**/*.test.ts\""
   },
   "dependencies": {
+    "@noble/ciphers": "2.4.0",
+    "fflate": "0.8.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {

@@ -7,7 +7,7 @@ The open-source half of Ariad: the runner that executes AI coding agents (Claude
 | `crates/ariad-runner` | The `ariad` CLI and daemon |
 | `crates/ariad-protocol` | Protocol v2 frame and message types |
 | `crates/ariad-crypto` | Envelope encryption, device keys, content key wrapping |
-| `ts` | `@ariad/protocol`: TypeScript mirror of `ariad-protocol` for the apps |
+| `ts` | `@ariad/protocol`: TypeScript mirror of `ariad-protocol` for the apps, and of the `ariad-crypto` envelope as `@ariad/protocol/crypto` |
 | `vectors` | JSON vectors both languages must pass |
 
 The hosted services and apps consume `ariad-protocol` and `@ariad/protocol` from a git tag of this repo (`vX.Y.Z`), and later from crates.io and npm:
