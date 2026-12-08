@@ -1,0 +1,1289 @@
+{
+  "current_key_version": 3,
+  "description": "Ariad protocol v2 envelope vectors. Throwaway keys, never used in production.",
+  "keys": {
+    "1": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "3": "202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f"
+  },
+  "replay": {
+    "max_age": 600,
+    "max_skew": 60,
+    "steps": [
+      {
+        "id": "a",
+        "now": 1000,
+        "result": "ok",
+        "ts": 1000
+      },
+      {
+        "id": "a",
+        "now": 1000,
+        "result": "repeat",
+        "ts": 1000
+      },
+      {
+        "id": "b",
+        "now": 1000,
+        "result": "stale",
+        "ts": 399
+      },
+      {
+        "id": "b",
+        "now": 1000,
+        "result": "ok",
+        "ts": 400
+      },
+      {
+        "id": "c",
+        "now": 1000,
+        "result": "future",
+        "ts": 1061
+      },
+      {
+        "id": "c",
+        "now": 1000,
+        "result": "ok",
+        "ts": 1060
+      },
+      {
+        "id": "a",
+        "now": 1599,
+        "result": "repeat",
+        "ts": 1000
+      },
+      {
+        "id": "b",
+        "now": 1599,
+        "result": "stale",
+        "ts": 400
+      },
+      {
+        "id": "a",
+        "now": 1700,
+        "result": "stale",
+        "ts": 1000
+      },
+      {
+        "id": "d",
+        "now": 1500,
+        "result": "ok",
+        "ts": 1500
+      },
+      {
+        "id": "d",
+        "now": 2000,
+        "result": "repeat",
+        "ts": 1500
+      }
+    ]
+  },
+  "sealed": [
+    {
+      "aad": "0200203066316532643363346235613639373838373936613562346333643265316630000000006b146a2000086f72675f3766336101000a6465765f70686f6e653101000b6465765f6c6170746f70310100066a6f625f30310100000001000372756e00000003",
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "job": "job_01",
+        "kind": "run",
+        "prompt": "Fix the flaky login test",
+        "repo": "api",
+        "turn": 1
+      },
+      "name": "run",
+      "nonce": "000102030405060708090a0b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203131313131313131313131313131313131313131313131313131313131313131000000006b146a2000086f72675f3766336101000a6465765f70686f6e653101000b6465765f6c6170746f70310100066a6f625f30320100000001000372756e00000003",
+      "frame": {
+        "body": "AhAREhMUFRYXGBkaGz9W9xJPQxKGc6cyrZ/CIBFhiHsKhyb/S9bdD0dWmihzqVv03luhoLngL9NvBRjPjbl1hvBTHoD2LREJo6QRV/7WH0V38mrQCHuwbKf3hvsGDRLl3s/P8YAajCba23D5I/HaiPuMGDGJsxAx5JhwU1x+wkh5CJwJIsXObQ==",
+        "from_device": "dev_phone1",
+        "id": "11111111111111111111111111111111",
+        "job": {
+          "job": "job_02",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "codex",
+        "job": "job_02",
+        "kind": "run",
+        "prompt": "Add pagination to /users",
+        "repo": "api",
+        "turn": 1
+      },
+      "name": "run with agent",
+      "nonce": "101112131415161718191a1b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203232323232323232323232323232323232323232323232323232323232323232000000006b146a2000086f72675f3766336101000a6465765f70686f6e653101000b6465765f6c6170746f70310100066a6f625f3031010000000200057265706c7900000003",
+      "frame": {
+        "body": "AiAhIiMkJSYnKCkqK+Sul1An/xNEkdBrPwflSGU/58rAItv5LUPtEw9ni4VSirotxWXeA6Ca6CTQ59Y+KWB8uWSaSPhKmiGEKMVSm7QyEps5oWbqvfIIRcDZa/lCoXBu/j0S6cUWEHf7njvyamVHm1tDdCY=",
+        "from_device": "dev_phone1",
+        "id": "22222222222222222222222222222222",
+        "job": {
+          "job": "job_01",
+          "turn": 2
+        },
+        "key_version": 3,
+        "kind": "reply",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "job": "job_01",
+        "kind": "reply",
+        "text": "Yes, keep the retry.",
+        "turn": 2
+      },
+      "name": "reply",
+      "nonce": "202122232425262728292a2b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203333333333333333333333333333333333333333333333333333333333333333000000006b146a2000086f72675f3766336101000a6465765f70686f6e653101000b6465765f6c6170746f70310100066a6f625f303100000663616e63656c00000003",
+      "frame": {
+        "body": "AjAxMjM0NTY3ODk6O0WQeHsQwNEmblbJCz0T1VZaQGQG/S+PeO8G0OfMq5yUqZwUauX0r+E+EjomcuyNEooYHBn+H+i/LPy7oB1oNUOL",
+        "from_device": "dev_phone1",
+        "id": "33333333333333333333333333333333",
+        "job": {
+          "job": "job_01"
+        },
+        "key_version": 3,
+        "kind": "cancel",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "job": "job_01",
+        "kind": "cancel"
+      },
+      "name": "cancel",
+      "nonce": "303132333435363738393a3b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203434343434343434343434343434343434343434343434343434343434343434000000006b146a2000086f72675f3766336101000a6465765f70686f6e653101000b6465765f6c6170746f703100000c66657463685f726573756c7400000003",
+      "frame": {
+        "body": "AkBBQkNERUZHSElKS93ftYFQdsULUs37fk+EnTlCPM/Jvm3uEObR3i1OJ+ZTGELV1HneqySE7z7HOIqzv88S1xa96tDvg4LvLYi3VSM+NYRKLw3i",
+        "from_device": "dev_phone1",
+        "id": "44444444444444444444444444444444",
+        "key_version": 3,
+        "kind": "fetch_result",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "job": "job_01",
+        "kind": "fetch_result"
+      },
+      "name": "fetch_result latest",
+      "nonce": "404142434445464748494a4b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203434343434343434343434343434343434343434343434343434343434343435000000006b146a2000086f72675f3766336101000a6465765f70686f6e653101000b6465765f6c6170746f703100000c66657463685f726573756c7400000003",
+      "frame": {
+        "body": "AlBRUlNUVVZXWFlaW64roBIxL3cNNPChTKfHT+SNXh11M9swzirTkneexwloM5eMEikjs3Ds6m8Fz3QLbtMf84TbLMpu8IfTD07PdTilEibY0g37pGXuPxvwTOY=",
+        "from_device": "dev_phone1",
+        "id": "44444444444444444444444444444445",
+        "key_version": 3,
+        "kind": "fetch_result",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "job": "job_01",
+        "kind": "fetch_result",
+        "turn": 2
+      },
+      "name": "fetch_result turn",
+      "nonce": "505152535455565758595a5b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203535353535353535353535353535353535353535353535353535353535353535000000006b146a2000086f72675f3766336101000a6465765f70686f6e653101000b6465765f6c6170746f703100000873657373696f6e7300000003",
+      "frame": {
+        "body": "AmBhYmNkZWZnaGlqa/0fpavz0HtV+bvM6t+EvzIjtckoDyB2B8dokj4l1LP8zqkDkCTD0IiiPV3z+J6QV0zin95LJc0=",
+        "from_device": "dev_phone1",
+        "id": "55555555555555555555555555555555",
+        "key_version": 3,
+        "kind": "sessions",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "kind": "sessions"
+      },
+      "name": "sessions all",
+      "nonce": "606162636465666768696a6b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203535353535353535353535353535353535353535353535353535353535353536000000006b146a2000086f72675f3766336101000a6465765f70686f6e653101000b6465765f6c6170746f703100000873657373696f6e7300000003",
+      "frame": {
+        "body": "AnBxcnN0dXZ3eHl6e3b1amvXqMdeKOQtiNn/gCNkTwDyt74ga62CcENpZ9eZQ9g2zKwKodS+HibjMF3iRwlcyQ13SlOcgMW/uJXlnSgi+icxYzAbtHmInAA+UvQwGQW45g9Fushc1ksFNA==",
+        "from_device": "dev_phone1",
+        "id": "55555555555555555555555555555556",
+        "key_version": 3,
+        "kind": "sessions",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "claude",
+        "kind": "sessions",
+        "limit": 20,
+        "repo": "api"
+      },
+      "name": "sessions filtered",
+      "nonce": "707172737475767778797a7b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203636363636363636363636363636363636363636363636363636363636363636000000006b146a2000086f72675f3766336101000a6465765f70686f6e653101000b6465765f6c6170746f703100000561646f707400000003",
+      "frame": {
+        "body": "AoCBgoOEhYaHiImKi5IqAdeSqkRN2yKYzxaAXlyfP6VcpJMmFp708slRZZ1NSPhctc1qWpuDUMECMf5rVccPTas6hFMcEtAj5TpR1yntwFPI1S6+4/HPd67VgDatNiyCzmLgqbn9wzmTveyylwFcrj+9ZlXeQLj0dhHSMj+LjxSexM/tUIA+G6B+OhqGClFg3yZ2XO0tdQQK",
+        "from_device": "dev_phone1",
+        "id": "66666666666666666666666666666666",
+        "key_version": 3,
+        "kind": "adopt",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "claude",
+        "fork": false,
+        "job": "job_03",
+        "kind": "adopt",
+        "repo": "api",
+        "session_id": "9b2c1e4a-0d6f-4b8e-a1c3-5e7f9a0b2c4d"
+      },
+      "name": "adopt",
+      "nonce": "808182838485868788898a8b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203636363636363636363636363636363636363636363636363636363636363637000000006b146a2000086f72675f3766336101000a6465765f70686f6e653101000b6465765f6c6170746f703100000561646f707400000003",
+      "frame": {
+        "body": "ApCRkpOUlZaXmJmam0ay1BOZ9QVjaEWUEQa2qzq0i8ZZu0VmqlSI1H/6xnjGoMIEo7iShOQVJ8lNB7Sn4EYBYnLCJUoay1RCSEE/8Jzm1tpvn2Pz85f1tIX3bw7NTdcMPBxxU4cRRDFFG7gRPczAd0A7LN9wA3uDMqVayhikEhFRrTk=",
+        "from_device": "dev_phone1",
+        "id": "66666666666666666666666666666667",
+        "key_version": 3,
+        "kind": "adopt",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "codex",
+        "fork": true,
+        "job": "job_04",
+        "kind": "adopt",
+        "repo": "web",
+        "session_id": "thread_abc"
+      },
+      "name": "adopt fork",
+      "nonce": "909192939495969798999a9b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203737373737373737373737373737373737373737373737373737373737373737000000006b146a2000086f72675f3766336101000a6465765f70686f6e653101000b6465765f6c6170746f703100000c6d6f76655f73657373696f6e00000003",
+      "frame": {
+        "body": "AqChoqOkpaanqKmqq2G3rDTE14CqodegcmdX9oaBPxC88A5jT7LYT5Hg4Mb2J39/wPHPMJt19YHBRnCD4BLWPw7g3VAJ3sYthykdoX/wzvKBSqekOX3ptPaGGfkzBaukGsxmiAkZbz4ECY10CTRO3pq+1pLn+RB3T4Q0e5X/JV4=",
+        "from_device": "dev_phone1",
+        "id": "77777777777777777777777777777777",
+        "key_version": 3,
+        "kind": "move_session",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "exclude": [],
+        "fork": false,
+        "job": "job_01",
+        "kind": "move_session",
+        "target": "dev_buildbox"
+      },
+      "name": "move_session",
+      "nonce": "a0a1a2a3a4a5a6a7a8a9aaab",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203737373737373737373737373737373737373737373737373737373737373738000000006b146a2000086f72675f3766336101000a6465765f70686f6e653101000b6465765f6c6170746f703100000c6d6f76655f73657373696f6e00000003",
+      "frame": {
+        "body": "ArCxsrO0tba3uLm6uylxIkeSI8gOMvIgcUg3Xgaad005/7JPy8rht+ODpZdQlulWtzwgvUJQqduxRVYZsUH75xn1PSCySjO1ENYIHKdqpth4aNdf5ZnITJvnxKQVSa+i1DXnhUr2/DUuzVw0b/7S/YXa+xe7hHKoCLdrKhrVRL0FR2sEG3ESMCzYLQpRpNQ2WtCYl7j7YW7eKoyLA4s=",
+        "from_device": "dev_phone1",
+        "id": "77777777777777777777777777777778",
+        "key_version": 3,
+        "kind": "move_session",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "exclude": [
+          "fixtures/big.bin",
+          "dist"
+        ],
+        "fork": true,
+        "job": "job_01",
+        "kind": "move_session",
+        "target": "dev_buildbox",
+        "target_repo": "api-main"
+      },
+      "name": "move_session fork other repo",
+      "nonce": "b0b1b2b3b4b5b6b7b8b9babb",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203838383838383838383838383838383838383838383838383838383838383838000000006b146a2000086f72675f3766336101000b6465765f6c6170746f70310200000673746174757300000003",
+      "frame": {
+        "body": "AsDBwsPExcbHyMnKy3UYMfGDb0vretp7cGjXQzyNCFNreEqUAwJWiZe95Hump+ejpmTGOi78bphHtV7LK0Aa+XMNoS2ZFx1WXTGR0CQQUpfkRysSxFUP6Ext+Cwrf9eAdFIGqK6OGkJZJKdadzAttyss6Thv0TVeUMI=",
+        "from_device": "dev_laptop1",
+        "id": "88888888888888888888888888888888",
+        "key_version": 3,
+        "kind": "status",
+        "org": "org_7f3a",
+        "to": "org",
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "claude",
+        "job": "job_01",
+        "kind": "status",
+        "repo": "api",
+        "state": "started",
+        "turn": 1
+      },
+      "name": "status started",
+      "nonce": "c0c1c2c3c4c5c6c7c8c9cacb",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203838383838383838383838383838383838383838383838383838383838383839000000006b146a2000086f72675f3766336101000b6465765f6c6170746f70310200000673746174757300000003",
+      "frame": {
+        "body": "AtDR0tPU1dbX2Nna2+Pi1G7Q85uEHIXT8I0VLbd0tyQB0V251dZMRLE45nSgxu0akqd8ARmE5VaGQIJNfzcoQtjTKWx+9WDua5TWw6cKn5HLJ/UcFpCakd5YWHc9ZCIJrMympo32rFHHHfmjgrelvEbrV2OgGU6Lp3lXKqQjnfNnpx1VB5jcWLMHCZI9kHhbgWaU6XINMeDqy96giMvUlgV11eD7GbQH3C8ibz4wjyOJz6OwSFZWQGODqizsNb7vY50jZBtZ0M7smgW6tchHLherAgVB5W1f6hRrHgsPqFUP6v7Rz+ThtmifA5yM4OR4Kg==",
+        "from_device": "dev_laptop1",
+        "id": "88888888888888888888888888888889",
+        "key_version": 3,
+        "kind": "status",
+        "org": "org_7f3a",
+        "to": "org",
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "claude",
+        "cost_usd": 0.42,
+        "duration_s": 93.5,
+        "job": "job_01",
+        "kind": "status",
+        "question": "Keep the retry or remove it?",
+        "repo": "api",
+        "session_id": "9b2c1e4a-0d6f-4b8e-a1c3-5e7f9a0b2c4d",
+        "state": "needs_input",
+        "summary": "Found two flaky waits.",
+        "turn": 1
+      },
+      "name": "status needs_input",
+      "nonce": "d0d1d2d3d4d5d6d7d8d9dadb",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203838383838383838383838383838383838383838383838383838383830303030000000006b146a2000086f72675f3766336101000b6465765f6c6170746f703100000a6465765f70686f6e653100000673746174757300000003",
+      "frame": {
+        "body": "AuDh4uPk5ebn6Onq6wxENnYnVub2it1yu8GXc46ZrJ6WsdkhdeNSn3rcEGB2CFYdREcmagYpPlAAXSyJ61EJ3qwnXc/vEFWWWqiZoz2Gn5KRMUNcEdN8OChmY0u2/YBbgmGj0UH8y70a5twqEWkfe5mkXjaw8Xxf+3U=",
+        "from_device": "dev_laptop1",
+        "id": "88888888888888888888888888880000",
+        "key_version": 3,
+        "kind": "status",
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "codex",
+        "job": "job_02",
+        "kind": "status",
+        "repo": "api",
+        "state": "queued",
+        "turn": 1
+      },
+      "name": "status queued",
+      "nonce": "e0e1e2e3e4e5e6e7e8e9eaeb",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203838383838383838383838383838383838383838383838383838383830303031000000006b146a2000086f72675f3766336101000b6465765f6c6170746f703100000a6465765f70686f6e653100000673746174757300000003",
+      "frame": {
+        "body": "AvDx8vP09fb3+Pn6+/DDy8h7XR3zpmxUoY/BdkUGN0Fe7o6zNAUva9Kc94rL8NIQoShgjqdWts1j8wgXwYg6zE/Rmq3qfzHF7GMaB0RvxGa67pQhs8qRVRq/oqFwmNfOaHbnw8YI9j+ixh8hi70ngBQKFlMsdWMJ",
+        "from_device": "dev_laptop1",
+        "id": "88888888888888888888888888880001",
+        "key_version": 3,
+        "kind": "status",
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "codex",
+        "job": "job_02",
+        "kind": "status",
+        "repo": "api",
+        "state": "done",
+        "turn": 1
+      },
+      "name": "status done",
+      "nonce": "f0f1f2f3f4f5f6f7f8f9fafb",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203838383838383838383838383838383838383838383838383838383830303032000000006b146a2000086f72675f3766336101000b6465765f6c6170746f703100000a6465765f70686f6e653100000673746174757300000003",
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbcDWd53hwD9QjfpqvjpNA/4lOrF0c6D9rD4GZxWpnlhXVmZEo2hFHiYOjgoP7nKUgLArGxECZFmCkcD8FYXDRFRd8HK2kVSEfKwBsiUuUuWKhRg1n7iZlns9kLe1iql8LrIAZnsg==",
+        "from_device": "dev_laptop1",
+        "id": "88888888888888888888888888880002",
+        "key_version": 3,
+        "kind": "status",
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "codex",
+        "job": "job_02",
+        "kind": "status",
+        "repo": "api",
+        "state": "cancelled",
+        "turn": 1
+      },
+      "name": "status cancelled",
+      "nonce": "000102030405060708090a0b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203838383838383838383838383838383838383838383838383838383830303033000000006b146a2000086f72675f3766336101000b6465765f6c6170746f703100000a6465765f70686f6e653100000673746174757300000003",
+      "frame": {
+        "body": "AhAREhMUFRYXGBkaGz9W9xJPQxKGc6cy7x/CIAF5CTUvDOMRx3KtV8zPoCJJakdT6IjA3Tab4wPIdngCgSVHH9IbWXzhuKBocOK6ZK0FgtQaZYtE+ZHaJtQgiKr6pUFQrjq96yWw9k1l2NpvhjDK+09MbjyB2so7v35NY2Di",
+        "from_device": "dev_laptop1",
+        "id": "88888888888888888888888888880003",
+        "key_version": 3,
+        "kind": "status",
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "codex",
+        "job": "job_02",
+        "kind": "status",
+        "repo": "api",
+        "state": "busy_rejected",
+        "turn": 1
+      },
+      "name": "status busy_rejected",
+      "nonce": "101112131415161718191a1b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203838383838383838383838383838383838383838383838383838383866666666000000006b146a2000086f72675f3766336101000b6465765f6c6170746f703100000a6465765f70686f6e653100000673746174757300000003",
+      "frame": {
+        "body": "AiAhIiMkJSYnKCkqK+Sul1An/xNEkdBzfXflSGUjp6QZ2mrgqPvRG5t9VuxIJ1i3ea2eAkAr4escf/JmmJiZwCFGAlC4feizyjkILqtL7BL77e7gmcZVH5VqWCvL2Bt2jEkfWOizXGqGV4AjnM2v3fqxYr9MhiKv8/QQuQJhkQzqNIju1t+nYE9ADSmT",
+        "from_device": "dev_laptop1",
+        "id": "8888888888888888888888888888ffff",
+        "key_version": 3,
+        "kind": "status",
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "codex",
+        "error": "agent exited with code 2",
+        "job": "job_02",
+        "kind": "status",
+        "repo": "api",
+        "state": "failed",
+        "turn": 1
+      },
+      "name": "status failed",
+      "nonce": "202122232425262728292a2b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200203939393939393939393939393939393939393939393939393939393939393939000000006b146a2000086f72675f3766336101000b6465765f6c6170746f703100000a6465765f70686f6e6531000006726573756c7400000003",
+      "frame": {
+        "body": "AjAxMjM0NTY3ODk6O0WQeHsQwNEmblZP1sbX2i0Ht5luh/gXQNYB6rvkb1bWk5QYC3yMpT5uEB3L2JWzLlSsx3zDkhtlaPk4nl0H9c+Nw8VuU1MWEusX81pV48LhSKk+mhcyWPGGv3WDZtQzn/dIraRMDfy0aNuFJHbGqG1qI31sK3/0gSg3HYRDhiigpmerLBb8njY6+boaETgH9Oz2kw8=",
+        "from_device": "dev_laptop1",
+        "id": "99999999999999999999999999999999",
+        "key_version": 3,
+        "kind": "result",
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "input": "Yes, keep the retry.",
+        "job": "job_01",
+        "kind": "result",
+        "log_tail": "",
+        "result": "Done. Tests pass.\n\nSTATUS: done",
+        "turn": 2
+      },
+      "name": "result",
+      "nonce": "303132333435363738393a3b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200206161616161616161616161616161616161616161616161616161616161616161000000006b146a2000086f72675f3766336101000b6465765f6c6170746f703100000a6465765f70686f6e653100000c73657373696f6e5f6c69737400000003",
+      "frame": {
+        "body": "AkBBQkNERUZHSElKS93ftYFQdsULUs01p8QEkkIDyzLhjN2z2Sy1LmHj0s9AqJJPKof7bDYuzIunF3pvcrfNgZGmoSMDqTM6LqhB2E3+ZIEZYo6Zlo/tIgKJ/LuabvAM2GgGViPHY7/1f465akZC/AnO7cji4BQvjfFFY5ip7YVdBZwA6AE13emM/migsTs6Z8seyyyVrOGDPYYU58yyLIroYlW3G2aZt2eUt4xC6e/rN0uAsO9IcKoqrDvK5w87nqE7xavKxMYDm2qDvIiGcdq/jlGz9bGpZUnbT92UVaviy1YelfjKDAiNoE1zaUY+nOyydEvBlqZjjtnESb8p4VuR3h+4x8FlWegANT0Lnfv849okNrBoHn0hHw1yMWhkmFSM3uo+VTeA0A==",
+        "from_device": "dev_laptop1",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key_version": 3,
+        "kind": "session_list",
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "kind": "session_list",
+        "sessions": [
+          {
+            "agent": "claude",
+            "job": "job_01",
+            "last": "Done. Tests pass.",
+            "origin": "headless",
+            "repo": "api",
+            "session_id": "9b2c1e4a-0d6f-4b8e-a1c3-5e7f9a0b2c4d",
+            "title": "Fix the flaky login test",
+            "updated": 1796499000
+          },
+          {
+            "agent": "codex",
+            "dir": "packages/router",
+            "last": "Which router file?",
+            "origin": "terminal",
+            "repo": "web",
+            "session_id": "thread_abc",
+            "title": "Refactor the router",
+            "updated": 1796400000
+          }
+        ]
+      },
+      "name": "session_list",
+      "nonce": "404142434445464748494a4b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200206161616161616161616161616161616161616161616161616161616161616162000000006b146a2000086f72675f3766336101000b6465765f6c6170746f703100000a6465765f70686f6e653100000c73657373696f6e5f6c69737400000003",
+      "frame": {
+        "body": "AlBRUlNUVVZXWFlaW64roBIxL3cNNPChTKfHT+SNXh0VNttXzm4zU5V5Jg5oM0c3U/ONGxFOk5Dzu2uK2vtQVt3NUdIo8XohdELymJqwXQ==",
+        "from_device": "dev_laptop1",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+        "key_version": 3,
+        "kind": "session_list",
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "kind": "session_list",
+        "sessions": []
+      },
+      "name": "session_list empty",
+      "nonce": "505152535455565758595a5b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200206262626262626262626262626262626262626262626262626262626262626262000000006b146a2000086f72675f3766336101000b6465765f6c6170746f70310200000568656c6c6f00000003",
+      "frame": {
+        "body": "AmBhYmNkZWZnaGlqa/0fpavz0HtV+bsKcdRAsUl+wWp1uMMd/xuoxH2W8u7eNoYR6h+2XEXn5R2sJqKXSPsq3itJyDu9/SKMHgnf3Huf/Fy60f6vmJztqXDHN3R2m1bFmTFEIj3ga09oJ1AaaoayG8v3hnaVBaMbKNyEj1YrWZK15IVK3jlc9/9WIm55yjOImLE9HBqFIY7xUslgzqyknWOpEhVzqPAhtW2b5Knn6AWI9K7cpvrOlcMlBwok",
+        "from_device": "dev_laptop1",
+        "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "key_version": 3,
+        "kind": "hello",
+        "org": "org_7f3a",
+        "to": "org",
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "battery": {
+          "charging": false,
+          "pct": 64
+        },
+        "busy_jobs": [
+          "job_01"
+        ],
+        "kind": "hello",
+        "repos": [
+          {
+            "agents": [
+              "claude",
+              "codex"
+            ],
+            "id": "api"
+          },
+          {
+            "agents": [
+              "claude"
+            ],
+            "id": "web"
+          }
+        ],
+        "sleep_disabled": true,
+        "version": "0.1.0"
+      },
+      "name": "hello",
+      "nonce": "606162636465666768696a6b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200206262626262626262626262626262626262626262626262626262626262626263000000006b146a2000086f72675f3766336101000c6465765f6275696c64626f780200000568656c6c6f00000001",
+      "frame": {
+        "body": "AnBxcnN0dXZ3eHl6ewgMsiezyZw0RNU37tGDTqyPXKzjYLl2mM3rVSgrlTocGXMIoqK3WByrw0NRA6zYy9Tfwi6Oc3SVdp5dwc151D5MhC3BKtZ9fFGe7YMR3HKOAgGDANESocpyaw76a7dGGvp8RQ==",
+        "from_device": "dev_buildbox",
+        "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbc",
+        "key_version": 1,
+        "kind": "hello",
+        "org": "org_7f3a",
+        "to": "org",
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "busy_jobs": [],
+        "kind": "hello",
+        "repos": [],
+        "version": "0.1.0"
+      },
+      "name": "hello minimal",
+      "nonce": "707172737475767778797a7b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200206363636363636363636363636363636363636363636363636363636363636363000000006b146a2000086f72675f3766336101000b6465765f6c6170746f703101000c6465765f6275696c64626f7800000e73657373696f6e5f62756e646c6500000003",
+      "frame": {
+        "body": "AoCBgoOEhYaHiImKi5IqAdeSqkRN2yLYEbAARlyDB13A9oHDd+lzsGzopL0w/zVNxQET+P0EKxpvae45kYLS/WxLupTn8djvsfxdzFa1VjIZ4+dwJZ/ljpEawnTU9Bie17WXA/ia98bEuMCKbxh81Go+zvnALK2ehxOv+c7zEG9C0pKwihlrfjPtXGIbqM7MeSGyYiN8BbbP39o3QV94Z/yIuPjcfiUWovC/m+afglQn7eiPGBQupQgta+hIPhPgZXIbCOwAfd308n5yLblJVmCCY958/dNFz5phDftTi0o9L3gFpbA2Wr+n+F4ZfgCXkgydnJTJTPJAM/ooiyhNyea+el+yZUJXv1liDDc2hL+6Z2M95NIlgjcpOW+YU1zyoI+nSC+cPJO/Tp20gaiQ8Jru4II+6nVp2Nf3q9lSUrmWujM1ofye/gE7el4FMUJiXRg4HBRVKFAvLx/Z9fBzJRi04rLsItEiXnbSqXSh5fkXX5dj4XwII1ym5imvvv9vwAk7jEIwDR6GSHdA0M2/V6hxTMaVYeduYwKcxK49iliZRznevfb5gb4Mn2WVfdBlbjb5om9otSXWprCA3c+0KM+qnAiuLdDqni91syCRJoCdWqPrphvTEbiC8eh0Q5hqoqzYza8+dxBXklibir1Q86dXJhlOp6C6DdXBgLWLEW784qJXCZtwEzDDscE=",
+        "from_device": "dev_laptop1",
+        "id": "cccccccccccccccccccccccccccccccc",
+        "key_version": 3,
+        "kind": "session_bundle",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_buildbox"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "claude",
+        "fork": false,
+        "job": "job_01",
+        "kind": "session_bundle",
+        "session_id": "9b2c1e4a-0d6f-4b8e-a1c3-5e7f9a0b2c4d",
+        "source_cwd": "/Users/me/code/api",
+        "target_repo": "api",
+        "transcript": {
+          "key": "org_7f3a/bundles/cccc/transcript",
+          "sha256": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b",
+          "size": 482113,
+          "type": "stored"
+        },
+        "workspace": [
+          {
+            "base_commit": "4f9c2d1e8b7a6c5d4e3f2a1b0c9d8e7f6a5b4c3d",
+            "remote": "git@github.com:acme/api.git",
+            "type": "git",
+            "wip": {
+              "name": "ariad/job_01",
+              "type": "branch"
+            }
+          },
+          {
+            "files": [
+              {
+                "path": "notes/plan.md",
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                "size": 0
+              }
+            ],
+            "snapshot": {
+              "data": "AAECAw==",
+              "type": "inline"
+            },
+            "type": "files"
+          },
+          {
+            "links": [
+              "https://docs.google.com/document/d/abc"
+            ],
+            "type": "external"
+          }
+        ]
+      },
+      "name": "session_bundle git, files and links",
+      "nonce": "808182838485868788898a8b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200206363636363636363636363636363636363636363636363636363636363636364000000006b146a2000086f72675f3766336101000c6465765f6275696c64626f7801000b6465765f6c6170746f703100000e73657373696f6e5f62756e646c6500000003",
+      "frame": {
+        "body": "ApCRkpOUlZaXmJmam0ay1BOZ9QVjaEUUkozW6Dqs8zAv/kUIFH19v0xuyo7HVl8fheA+OjcAkVjFp1m4gTjSsCKe/4qzgO0QuHH3zOJhqLKWn/6GbxlGz0ppztJIBl5Z0/lPJ/JOdYxZKxTjPxoeSRVn5HstI5i0mqTttUF+1pSf1tU5XhyyQZQw5G4yEc/QifGflQ+KS02gSjRQBY9oFz1c/Y0pxf752ndbfPU5XSO5Q1LsocU4vRd7WWCXEBSirMbvWWpzcdhaOQMm1n5cIRqEEpQSt9IpJRnT0Xkm/hdTmjeo7BEMuf3n8HiaC2wVhsQNPGVTqUxeYIpP3IrHgSc5IstbsV6yrRnmReAiIPmU+0JqXPZeaycVV68O/m69QPqWDIMUBZaGZNFsp48fhw==",
+        "from_device": "dev_buildbox",
+        "id": "cccccccccccccccccccccccccccccccd",
+        "key_version": 3,
+        "kind": "session_bundle",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "codex",
+        "fork": true,
+        "job": "job_05",
+        "kind": "session_bundle",
+        "session_id": "thread_abc",
+        "source_cwd": "/home/me/web",
+        "target_repo": "web",
+        "transcript": {
+          "data": "BAUGBw==",
+          "type": "inline"
+        },
+        "workspace": [
+          {
+            "base_commit": "0123456789abcdef0123456789abcdef01234567",
+            "remote": "https://github.com/acme/web.git",
+            "type": "git",
+            "wip": {
+              "patch": {
+                "data": "CAkK",
+                "type": "inline"
+              },
+              "type": "patch"
+            }
+          },
+          {
+            "base_commit": "fedcba9876543210fedcba9876543210fedcba98",
+            "remote": "https://github.com/acme/lib.git",
+            "type": "git"
+          }
+        ]
+      },
+      "name": "session_bundle patch and clean repo",
+      "nonce": "909192939495969798999a9b",
+      "source": "rust"
+    },
+    {
+      "aad": "0200206363636363636363636363636363636363636363636363636363636363636365000000006b146a2000086f72675f3766336101000c6465765f6275696c64626f7801000b6465765f6c6170746f703100000e73657373696f6e5f62756e646c6500000003",
+      "frame": {
+        "body": "AqChoqOkpaanqKmqq2G3rDTE14CqodeYN+dXtZadPD7C2zrIlkztrnUzQMExhWwcwm/uKsUF+yfPnuUZ8C5xfDS3zZQJB41STZ6yDQz7BoH73kStSFxOS9zkPXBf5VXLMEv5rgygqQYLO5zA9sD1j/XXpuQGJnrkcvIQYb66tFRMxbTIDb9+EpzX7WdDHg4Ufo04dtH/12TvoAVMTtE+g82kQUxdIL2NAI51lq1EEJVnHz8j+bX3KoyX",
+        "from_device": "dev_buildbox",
+        "id": "ccccccccccccccccccccccccccccccce",
+        "key_version": 3,
+        "kind": "session_bundle",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "message": {
+        "agent": "claude",
+        "fork": false,
+        "job": "job_06",
+        "kind": "session_bundle",
+        "session_id": "s-text",
+        "source_cwd": "/tmp/x",
+        "target_repo": "notes",
+        "transcript": {
+          "data": "",
+          "type": "inline"
+        },
+        "workspace": []
+      },
+      "name": "session_bundle text only",
+      "nonce": "a0a1a2a3a4a5a6a7a8a9aaab",
+      "source": "rust"
+    },
+    {
+      "name": "status sealed by ts",
+      "source": "ts",
+      "nonce": "a0a1a2a3a4a5a6a7a8a9aaab",
+      "aad": "0200203838383838383838383838383838383838383838383838383838383830303031000000006b146a2000086f72675f3766336101000b6465765f6c6170746f703100000a6465765f70686f6e653100000673746174757300000003",
+      "message": {
+        "kind": "status",
+        "job": "job_02",
+        "repo": "api",
+        "agent": "codex",
+        "state": "done",
+        "turn": 1,
+        "summary": "Gotovo ✓, 完成"
+      },
+      "frame": {
+        "v": 2,
+        "id": "88888888888888888888888888880001",
+        "ts": 1796500000,
+        "org": "org_7f3a",
+        "from_device": "dev_laptop1",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "kind": "status",
+        "key_version": 3,
+        "body": "AqChoqOkpaanqKmqq2G3rDTE14CqoSsG7OyTuu3AzZMtEv0KCyLEGagZrOD6bdRZCIe4UyFeuEPiqlGLmnRq8sVe/JUvLxzmJuXDbc2K89hoBjiPdAb6lv3KLMM86+rPr/7yLF2wNLPPcA9VCIqMfQl+QErSrYp7COcXb/StrWwh05ZhxV2GrY4DzdqI8cTLhe2iWRE0"
+      }
+    }
+  ],
+  "tampered": [
+    {
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone1",
+        "id": "ffffffffffffffffffffffffffffffff",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "id changed"
+    },
+    {
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500001,
+        "v": 2
+      },
+      "name": "ts changed"
+    },
+    {
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_other",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "org changed"
+    },
+    {
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone2",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "from_device changed"
+    },
+    {
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_buildbox"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "to changed"
+    },
+    {
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_99",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "job changed"
+    },
+    {
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 7
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "turn changed"
+    },
+    {
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "reply",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "kind relabeled"
+    },
+    {
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 1,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "key_version relabeled"
+    },
+    {
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 2,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "unknown key_version"
+    },
+    {
+      "frame": {
+        "body": "AsDBwsPExcbHyMnKy3UYMfGDb0vretp7cGjXQzyNCFNreEqUAwJWiZe95Hump+ejpmTGOi78bphHtV7LK0Aa+XMNoS2ZFx1WXTGR0CQQUpfkRysSxFUP6Ext+Cwrf9eAdFIGqK6OGkJZJKdadzAttyss6Thv0TVeUMI=",
+        "from_device": "dev_laptop1",
+        "id": "88888888888888888888888888888888",
+        "key_version": 3,
+        "kind": "status",
+        "org": "org_7f3a",
+        "to": {
+          "device": "dev_phone1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "broadcast narrowed to one device"
+    },
+    {
+      "frame": {
+        "body": "AwABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "envelope version byte"
+    },
+    {
+      "frame": {
+        "body": "AgEBAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "nonce"
+    },
+    {
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0LZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMY=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "ciphertext"
+    },
+    {
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93hwfdFYmEPeGRjrt5Lb91c9DikhWXuek+YmcHaRQydyikS/ILr/pLizsrrvWrAS7bD3c6680kIRUvWZ9XZ4ttpX4LgMxY5bNO6V/YQKXwKURFkcmWdnIllDJO1ojPGIHgG2EzMc=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "tag"
+    },
+    {
+      "frame": {
+        "body": "AgABAgMEBQYHCAkKC0PZVadKNevsvAbET2d93g==",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "truncated"
+    },
+    {
+      "frame": {
+        "body": "%%%",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "not base64"
+    },
+    {
+      "frame": {
+        "body": "AgkJCQkJCQkJCQkJCeX0a7mNFH8N0HZYT8nalIaoCwy+aXjdI35NWPbZfVXPyB6922uXXS2FHuneiUszHlDXSJhJrRjZCZ+79zJfmpasmc96SCsGrYq70h1pV1SYv/YheHKvJaoLKL817yj7SWt5OF9qEE7p6j+iidX4s0Pei48=",
+        "from_device": "dev_phone1",
+        "id": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+        "job": {
+          "job": "job_01",
+          "turn": 1
+        },
+        "key_version": 3,
+        "kind": "run",
+        "org": "org_7f3a",
+        "to": {
+          "runner": "dev_laptop1"
+        },
+        "ts": 1796500000,
+        "v": 2
+      },
+      "name": "wrong key"
+    }
+  ]
+}
