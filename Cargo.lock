@@ -21,6 +21,7 @@ dependencies = [
  "ariad-crypto",
  "ariad-protocol",
  "serde",
+ "serde_json",
  "thiserror",
  "toml",
 ]
